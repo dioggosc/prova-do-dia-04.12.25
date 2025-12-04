@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Banco Simples</title>
+    <link rel="stylesheet" href="style.css"> <!--linkar html para o css-->
+</head>
+<body>
+
+<div class="container">
+
+    <div class="box">
+        <h3>Criar Conta</h3>
+        <input id="nome" placeholder="Nome">
+        <button class="btn" onclick="criar()">Criar Conta</button>
+    </div>
+
+    <div class="box">
+        <h3>Operações</h3>
+        <input id="valor" type="number" placeholder="Valor">
+        <button class="btn" onclick="depositar()">Depositar (+7%)</button>
+        <button class="btn" onclick="sacar()">Sacar (+10%)</button>
+        <button class="btn" onclick="emprestimo()">Empréstimo 5x</button>
+    </div>
+
+</div>
+
+<p><b>Extrato:</b></p>
+<div id="log">Nenhuma operação ainda.</div>
+
+<script>
+    let conta = null;
+
+    function criar() {
+        let nome = document.getElementById("nome").value;
+        if (!nome) return alert("Digite o nome!");
+
+        conta = { nome: nome, saldo: 0 };
+        registrar("Conta criada para " + nome);
+    }
+
+    function depositar() {
+        if (!conta) return alert("Crie a conta!");
+        let v = Number(document.getElementById("valor").value);
+        if (v <= 0) return alert("Valor inválido");
+
+        let bonus = v * 0.07;
+        conta.saldo += v + bonus;
+
+        registrar("Depósito de R$" + v + " (+7%). Saldo: " + conta.saldo.toFixed(2));
+    }
+
+    function sacar() {
+        if (!conta) return alert("Crie a conta!");
+        let v = Number(document.getElementById("valor").value);
+        if (v <= 0) return alert("Valor inválido");
+
+        let taxa = v * 0.10;
+        let total = v + taxa;
+
+        if (total > conta.saldo) return alert("Saldo insuficiente!");
+
+        conta.saldo -= total;
+
+        registrar("Saque de R$" + v + " (+10%). Saldo: " + conta.saldo.toFixed(2));
+    }
+
+    function emprestimo() {
+        if (!conta) return alert("Crie a conta!");
+        let v = Number(document.getElementById("valor").value);
+
+        if (v <= 0) return alert("Valor inválido");
+
+        let parcela = (v / 5).toFixed(2);
+        conta.saldo += v;
+
+        registrar("Empréstimo de R$" + v + " (5x de R$" + parcela + "). Saldo: " + conta.saldo.toFixed(2));
+    }
+
+    function registrar(msg) {
+        document.getElementById("log").innerHTML += "<br>" + msg;
+    }
+</script>
+
+</body>
+</html>
